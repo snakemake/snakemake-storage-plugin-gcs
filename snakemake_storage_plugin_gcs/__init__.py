@@ -402,7 +402,7 @@ class StorageObject(StorageObjectRead, StorageObjectWrite, StorageObjectGlob):
             if os.path.isdir(local_object):
                 self.upload_directory(local_directory_path=local_object)
             else:
-                self.blob.upload_from_filename(local_object)
+                self.blob.upload_from_filename(local_object, timeout=None)
 
         except google.cloud.exceptions.Forbidden as e:
             raise WorkflowError(
@@ -448,7 +448,7 @@ class StorageObject(StorageObjectRead, StorageObjectWrite, StorageObjectGlob):
                 )
 
                 blob = self.bucket.blob(bucket_file_path)
-                blob.upload_from_filename(relative_filepath)
+                blob.upload_from_filename(relative_filepath, timeout=None)
 
     @retry.Retry(predicate=google_cloud_retry_predicate)
     def remove(self) -> None:
