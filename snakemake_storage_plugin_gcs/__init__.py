@@ -367,7 +367,7 @@ class StorageObject(StorageObjectRead, StorageObjectWrite, StorageObjectGlob):
             return 0
         else:
             # reload (see mtime) does not retrieve the size!
-            return self.bucket.get_blob(self.key).size // 1024
+            return self.bucket.get_blob(self.key).size
 
     @retry.Retry(predicate=google_cloud_retry_predicate, deadline=600)
     def retrieve_object(self):
